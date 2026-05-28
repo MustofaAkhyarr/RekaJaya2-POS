@@ -1,0 +1,132 @@
+<Window x:Class="OptikRekajaya.Views.ConfirmTransaksiWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Konfirmasi Transaksi" Height="540" Width="700"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Prompt -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="❓ Konfirmasi Transaksi" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Margin="0,0,0,4"/>
+            <TextBlock Text="Apakah Anda yakin ingin melakukan transaksi ini? Tinjau detail pesanan di bawah ini:" FontSize="13" Foreground="{StaticResource TextBrush}"/>
+        </StackPanel>
+
+        <!-- Table / DataGrid -->
+        <Border Grid.Row="1" CornerRadius="8" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ClipToBounds="True" Background="White">
+            <DataGrid x:Name="GridDetail"
+                      Style="{StaticResource ModernDataGrid}"
+                      ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                      CanUserSortColumns="False"
+                      IsReadOnly="True"
+                      HeadersVisibility="Column"
+                      VerticalScrollBarVisibility="Auto">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="No" Binding="{Binding No}" Width="40"/>
+                    <DataGridTextColumn Header="Kode Item" Binding="{Binding KodeItem}" Width="90"/>
+                    <DataGridTextColumn Header="Nama Item" Binding="{Binding NamaProduk}" Width="*"/>
+                    <DataGridTextColumn Header="Qty" Binding="{Binding Qty}" Width="60">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Harga" Binding="{Binding HargaFormatted}" Width="110">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Subtotal" Binding="{Binding SubtotalFormatted}" Width="110">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Transaction Details (Customer & Payments) -->
+        <Grid Grid.Row="2" Margin="0,15,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Customer info -->
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <TextBlock Text="Informasi Pelanggan" FontWeight="Bold" Margin="0,0,0,6" Foreground="{StaticResource AccentBrush}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Pelanggan:" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock x:Name="TxtPelanggan" Grid.Row="0" Grid.Column="1" FontWeight="SemiBold"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="No HP:" Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="TxtNoHP" Grid.Row="1" Grid.Column="1" Margin="0,4,0,0"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Resep (R/L):" Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="TxtResep" Grid.Row="2" Grid.Column="1" Margin="0,4,0,0"/>
+                </Grid>
+            </StackPanel>
+
+            <!-- Right: Payment details -->
+            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <TextBlock Text="Rincian Pembayaran" FontWeight="Bold" Margin="0,0,0,6" Foreground="{StaticResource AccentBrush}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="135"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Metode Pembayaran:"/>
+                    <TextBlock x:Name="TxtMetode" Grid.Row="0" Grid.Column="1" FontWeight="SemiBold"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Total Harga:" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="TxtTotal" Grid.Row="1" Grid.Column="1" FontWeight="Bold" Margin="0,4,0,0"/>
+
+                    <TextBlock x:Name="LblBayar" Grid.Row="2" Grid.Column="0" Text="Bayar:" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="TxtBayar" Grid.Row="2" Grid.Column="1" FontWeight="SemiBold" Margin="0,4,0,0"/>
+
+                    <TextBlock x:Name="LblSisaKembali" Grid.Row="3" Grid.Column="0" Text="Kembalian:" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="TxtSisaKembali" Grid.Row="3" Grid.Column="1" FontWeight="Bold" Margin="0,4,0,0"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+        <!-- Actions -->
+        <Border Grid.Row="3" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="0,15,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Batal" Style="{StaticResource SecondaryButtonStyle}"
+                        Width="100" Height="36" Margin="0,0,10,0" Click="BtnBatal_Click"/>
+                <Button Content="Ya, Proses" Style="{StaticResource SuccessButtonStyle}"
+                        Width="120" Height="36" Click="BtnProses_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

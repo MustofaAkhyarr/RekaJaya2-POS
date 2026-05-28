@@ -1,0 +1,91 @@
+<Window x:Class="OptikRekajaya.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Optik Reka Jaya 2 - POS System"
+        Icon="pack://application:,,,/logo_optikrekajaya2.png"
+        Height="768" Width="1366"
+        MinHeight="700" MinWidth="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="{StaticResource BackgroundBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
+            <DockPanel>
+                <!-- Logo / App Name  {StaticResource BackgroundBrush}" -->
+                 <Border DockPanel.Dock="Top" Background="{StaticResource SidebarBrush}"
+                        Padding="16,20">
+                    <StackPanel>
+                        <Image Source="pack://application:,,,/logo-removebg.png" Height="48" HorizontalAlignment="Center" Margin="0,0,0,6" Stretch="Uniform"/>
+                        <TextBlock Text="Jl. Jendral Sudirman No.112, Kecamatan Ilir Timur I, Kota Palembang, Sumatera Selatan" FontSize="11" Foreground="{StaticResource TextBrush}"
+                                   HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- User Info -->
+                <Border DockPanel.Dock="Top" Background="#D4A373" Padding="16,10">
+                    <StackPanel>
+                        <TextBlock x:Name="TxtRoleUser" FontSize="11" FontWeight="Bold" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Logout at bottom -->
+                <Button DockPanel.Dock="Bottom" Content="🚪  Keluar"
+                        Style="{StaticResource SidebarButtonStyle}"
+                        Click="BtnLogout_Click"
+                        Foreground="{StaticResource DangerBrush}"
+                        FontWeight="SemiBold"
+                        Margin="6,4"/>
+
+                <!-- Nav Buttons -->
+                <StackPanel Margin="0,12,0,0">
+                    <Button x:Name="BtnDashboard" Content="📊  Dashboard"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="Navigate_Click" Tag="Dashboard"/>
+                    <Button x:Name="BtnTransaksi" Content="🛒  Transaksi"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="Navigate_Click" Tag="Transaksi"/>
+                    <Button x:Name="BtnProduk" Content="📦  Produk"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="Navigate_Click" Tag="Produk"/>
+                    <Button x:Name="BtnTransaksiDP" Content="💳  Transaksi DP"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="Navigate_Click" Tag="TransaksiDP"/>
+                    <Button x:Name="BtnLaporan" Content="📋  Laporan"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="Navigate_Click" Tag="Laporan"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- MAIN CONTENT AREA -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER BAR -->
+            <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                <Grid Margin="20,0">
+                    <TextBlock x:Name="TxtPageTitle" HorizontalAlignment="Left"
+                               FontSize="18" FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TxtTanggal" HorizontalAlignment="Right"
+                               FontSize="13" Foreground="{StaticResource MutedTextBrush}"
+                               VerticalAlignment="Center" Margin="0,0,16,0"/>
+                </Grid>
+            </Border>
+
+            <!-- PAGE CONTENT -->
+            <ContentControl x:Name="MainContent" Grid.Row="1"/>
+        </Grid>
+    </Grid>
+</Window>

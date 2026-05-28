@@ -1,0 +1,86 @@
+<UserControl x:Class="OptikRekajaya.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,24">
+            <!-- Greeting -->
+            <TextBlock x:Name="TxtGreeting" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"/>
+
+            <!-- Stats Row -->
+            <UniformGrid Columns="4" Margin="0,0,0,28">
+                <!-- Card 1: Penjualan Hari Ini -->
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="💰" FontSize="28" Margin="0,0,0,8"/>
+                        <TextBlock Text="Total Kas Masuk" FontSize="12"
+                                   Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBlock x:Name="TxtTotalPenjualan" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource AccentBrush}" Margin="0,4,0,0"/>
+                        <TextBlock Text="Hari Ini" FontSize="11"
+                                   Foreground="{StaticResource MutedTextBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 2: Jumlah Transaksi -->
+                <Border Style="{StaticResource CardStyle}" Margin="6,0">
+                    <StackPanel>
+                        <TextBlock Text="🧾" FontSize="28" Margin="0,0,0,8"/>
+                        <TextBlock Text="Transaksi" FontSize="12"
+                                   Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBlock x:Name="TxtJumlahTransaksi" FontSize="36" FontWeight="Bold"
+                                   Foreground="{StaticResource AccentBrush}" Margin="0,4,0,0"/>
+                        <TextBlock Text="Hari Ini" FontSize="11"
+                                   Foreground="{StaticResource MutedTextBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 3: Transaksi DP -->
+                <Border Style="{StaticResource CardStyle}" Margin="6,0">
+                    <StackPanel>
+                        <TextBlock Text="💳" FontSize="28" Margin="0,0,0,8"/>
+                        <TextBlock Text="Belum Lunas" FontSize="12"
+                                   Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBlock x:Name="TxtJumlahDP" FontSize="36" FontWeight="Bold"
+                                   Foreground="#E67E22" Margin="0,4,0,0"/>
+                        <TextBlock Text="Transaksi" FontSize="11"
+                                   Foreground="{StaticResource MutedTextBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 4: Stok Menipis -->
+                <Border Style="{StaticResource CardStyle}" Margin="12,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="⚠️" FontSize="28" Margin="0,0,0,8"/>
+                        <TextBlock Text="Stok Menipis" FontSize="12"
+                                   Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBlock x:Name="TxtStokMenipis" FontSize="36" FontWeight="Bold"
+                                   Foreground="{StaticResource DangerBrush}" Margin="0,4,0,0"/>
+                        <TextBlock Text="Produk" FontSize="11"
+                                   Foreground="{StaticResource MutedTextBrush}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Low stock table -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Produk Stok Menipis"
+                               FontSize="15" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                    <DataGrid x:Name="GridStokMenipis"
+                              Style="{StaticResource ModernDataGrid}"
+                              ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                              CanUserSortColumns="False"
+                              MaxHeight="260">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Kode"     Binding="{Binding KodeItem}"   Width="90"/>
+                            <DataGridTextColumn Header="Nama Produk" Binding="{Binding NamaProduk}" Width="*"/>
+                            <DataGridTextColumn Header="Kategori"   Binding="{Binding Kategori}"   Width="120"/>
+                            <DataGridTextColumn Header="Stok"        Binding="{Binding Stok}"       Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

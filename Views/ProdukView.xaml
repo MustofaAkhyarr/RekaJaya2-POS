@@ -1,0 +1,74 @@
+<UserControl x:Class="OptikRekajaya.Views.ProdukView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOOLBAR -->
+        <Border Grid.Row="0" Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="BtnCetak" Content="🖨️  Print Preview"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Click="BtnCetak_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnExport" Content="📊  Export Excel"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Click="BtnExport_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnTambah" Content="➕  Tambah Produk"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Click="BtnTambah_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnEdit" Content="✏️  Edit"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Click="BtnEdit_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnHapus" Style="{StaticResource DangerButtonStyle}" Click="BtnHapus_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🗑️" Foreground="White" Margin="0,0,6,0"/>
+                            <TextBlock Text="Hapus" Foreground="White"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Pencarian:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="TxtSearch" Style="{StaticResource ModernTextBox}"
+                             Width="280" Height="36"
+                             TextChanged="TxtSearch_TextChanged"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- TABLE -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Border CornerRadius="8" ClipToBounds="True">
+                <DataGrid x:Name="GridProduk"
+                          Style="{StaticResource ModernDataGrid}"
+                          ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                          CanUserSortColumns="False">
+                    <DataGrid.Columns>
+                    <DataGridTextColumn Header="Kode"        Binding="{Binding KodeItem}"   Width="90"/>
+                    <DataGridTextColumn Header="Nama Produk" Binding="{Binding NamaProduk}" Width="*"/>
+                    <DataGridTextColumn Header="Kategori"    Binding="{Binding Kategori}"   Width="120"/>
+                    <DataGridTextColumn Header="Harga Jual"  Binding="{Binding HargaFormatted}" Width="130">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextAlignment" Value="Right"/>
+                                <Setter Property="Margin" Value="0,0,12,0"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Stok"        Binding="{Binding Stok}"       Width="80">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,289 @@
+<UserControl x:Class="OptikRekajaya.Views.TransaksiView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER INFO BAR -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
+                Padding="16,10">
+            <UniformGrid Columns="4">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Pelanggan" FontSize="11" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock x:Name="TxtInfoPelanggan" FontWeight="SemiBold" Text="Umum"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Tanggal" FontSize="11" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock x:Name="TxtInfoTanggal" FontWeight="SemiBold"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="No. Transaksi" FontSize="11" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock x:Name="TxtInfoNoTrx" FontWeight="SemiBold" Text="TRX-AUTO"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Kasir" FontSize="11" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock x:Name="TxtInfoKasir" FontWeight="SemiBold"/>
+                </StackPanel>
+            </UniformGrid>
+        </Border>
+
+        <!-- MAIN POS AREA -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="300" MinWidth="260"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT: search + cart -->
+            <Grid Grid.Column="0" Margin="12,12,6,12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Search bar -->
+                <Border Grid.Row="0" Style="{StaticResource CardStyle}" Margin="0,0,0,8" Padding="12,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtSearchProduk" Grid.Column="0"
+                                 Style="{StaticResource ModernTextBox}" Height="38"
+                                 VerticalAlignment="Center"
+                                 TextChanged="TxtSearchProduk_TextChanged"/>
+                        <TextBlock Text="🔍 Masukkan kode atau nama produk"
+                                   IsHitTestVisible="False"
+                                   VerticalAlignment="Center" Margin="12,0,0,0"
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   FontSize="12"
+                                   Panel.ZIndex="1">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=TxtSearchProduk}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <!-- Product search results popup -->
+                <Popup x:Name="PopupProduk" Grid.Row="0"
+                       PlacementTarget="{Binding ElementName=TxtSearchProduk}"
+                       Placement="Bottom" StaysOpen="False"
+                       AllowsTransparency="True">
+                    <Border Background="White" CornerRadius="6" Padding="4"
+                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                            MinWidth="400" MaxHeight="220">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.25"/>
+                        </Border.Effect>
+                        <ListBox x:Name="ListSearchProduk"
+                                 BorderThickness="0"
+                                 SelectionChanged="ListSearchProduk_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="6,4">
+                                        <TextBlock Text="{Binding KodeItem}" Width="80" Foreground="{StaticResource MutedTextBrush}" FontSize="12"/>
+                                        <TextBlock Text="{Binding NamaProduk}" Width="200" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding HargaFormatted}" Width="100" TextAlignment="Right"/>
+                                        <TextBlock Text="{Binding Stok}" Width="50" TextAlignment="Center"
+                                                   Foreground="{StaticResource MutedTextBrush}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </Popup>
+
+                <!-- Cart DataGrid -->
+                <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="0">
+                    <Border CornerRadius="10" ClipToBounds="True">
+                        <DataGrid x:Name="GridKeranjang"
+                                  Style="{StaticResource ModernDataGrid}"
+                                  ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                                  CanUserSortColumns="False"
+                                  IsReadOnly="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="No"        Binding="{Binding No}"          Width="44"  IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Kode Item" Binding="{Binding KodeItem}"     Width="90"  IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Nama Item" Binding="{Binding NamaProduk}"   Width="*"   IsReadOnly="True"/>
+                            <DataGridTemplateColumn Header="Qty" Width="120" HeaderStyle="{StaticResource CenterDataGridHeaderStyle}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Content="-" VerticalAlignment="Center"
+                                                    Style="{StaticResource CircleButtonStyle}"
+                                                    Margin="0,0,6,0"
+                                                    Click="BtnMinQty_Click"/>
+                                            <TextBlock Text="{Binding Qty}" Width="24" TextAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                                            <Button Content="+" VerticalAlignment="Center"
+                                                    Style="{StaticResource CircleButtonStyle}"
+                                                    Margin="6,0,0,0"
+                                                    Click="BtnPlusQty_Click"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Harga"     Binding="{Binding HargaFormatted}" Width="110" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Subtotal"  Binding="{Binding SubtotalFormatted}" Width="110" IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    </Border>
+                </Border>
+
+                <!-- Cart actions -->
+                <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,8,0,0" Padding="10,8">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource DangerButtonStyle}"
+                                Click="BtnHapusItem_Click" Margin="8,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🗑️" Foreground="White" Margin="0,0,6,0"/>
+                                <TextBlock Text="Hapus Item" Foreground="White"/>
+                            </StackPanel>
+                        </Button>
+                        <Button DockPanel.Dock="Right" Content="🧹  Kosongkan"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="BtnKosongkan_Click" Margin="8,0,0,0"/>
+                        <TextBlock VerticalAlignment="Center" FontSize="12"
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   Text="Gunakan tombol + dan - pada tabel untuk mengubah jumlah"/>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- RIGHT: Payment panel -->
+            <Grid Grid.Column="1" Margin="6,12,12,12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+
+                <!-- Total & Payment -->
+                <Border Grid.Row="1" Background="{StaticResource SecondaryBrush}"
+                        CornerRadius="10" Padding="16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- STICKY TOTAL -->
+                        <StackPanel Grid.Row="0">
+                            <TextBlock Text="TOTAL" FontSize="13" Foreground="{StaticResource MutedTextBrush}"/>
+                            <TextBlock x:Name="TxtTotal" FontSize="30" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" Text="Rp 0"/>
+                            <Separator Background="{StaticResource BorderBrush}" Margin="0,16,0,16"/>
+                        </StackPanel>
+
+                        <!-- SCROLLABLE CONTENT -->
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                            <StackPanel>
+                                <!-- RESEP LENSA -->
+                        <TextBlock Text="Ukuran Lensa" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <UniformGrid Columns="2" Margin="0,0,0,16">
+                            <StackPanel Margin="0,0,4,0">
+                                <TextBlock Text="R (Kanan)" FontSize="12" Foreground="{StaticResource MutedTextBrush}"/>
+                                <TextBox x:Name="TxtResepR" Style="{StaticResource ModernTextBox}" Height="38" ToolTip="+9 / -9" MaxLength="2" PreviewTextInput="Resep_PreviewTextInput"/>
+                            </StackPanel>
+                            <StackPanel Margin="4,0,0,0">
+                                <TextBlock Text="L (Kiri)" FontSize="12" Foreground="{StaticResource MutedTextBrush}"/>
+                                <TextBox x:Name="TxtResepL" Style="{StaticResource ModernTextBox}" Height="38" ToolTip="+9 / -9" MaxLength="2" PreviewTextInput="Resep_PreviewTextInput"/>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <!-- Metode Pembayaran -->
+                        <TextBlock Text="Metode Pembayaran" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <UniformGrid Columns="2" Margin="0,0,0,12">
+                            <RadioButton x:Name="RbCash" Content="💵 Cash"
+                                         IsChecked="True" GroupName="MetodeBayar"
+                                         Margin="0,0,4,0"
+                                         VerticalContentAlignment="Center" FontSize="13"/>
+                            <RadioButton x:Name="RbQris" Content="📱 QRIS"
+                                         GroupName="MetodeBayar"
+                                         Margin="4,0,0,0"
+                                         VerticalContentAlignment="Center" FontSize="13"/>
+                        </UniformGrid>
+
+                        <!-- Status Pembayaran -->
+                        <TextBlock Text="Status Pembayaran" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <UniformGrid Columns="2" Margin="0,0,0,12">
+                            <RadioButton x:Name="RbLunas" Content="✅ Lunas"
+                                         IsChecked="True" GroupName="StatusBayar"
+                                         Checked="StatusBayar_Changed" Margin="0,0,4,0"
+                                         VerticalContentAlignment="Center" FontSize="13"/>
+                            <RadioButton x:Name="RbDP" Content="💳 DP"
+                                         GroupName="StatusBayar"
+                                         Checked="StatusBayar_Changed" Margin="4,0,0,0"
+                                         VerticalContentAlignment="Center" FontSize="13"/>
+                        </UniformGrid>
+
+                        <!-- LUNAS section -->
+                        <StackPanel x:Name="PanelLunas">
+                            <TextBlock Text="Jumlah Bayar (Rp)" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TxtJumlahBayar" Style="{StaticResource ModernTextBox}"
+                                     Height="38" Margin="0,0,0,8"
+                                     PreviewTextInput="Currency_PreviewTextInput"
+                                     TextChanged="TxtJumlahBayar_TextChanged"/>
+                            <DockPanel>
+                                <TextBlock Text="Kembalian:" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TxtKembalian" DockPanel.Dock="Right"
+                                           FontWeight="Bold" FontSize="15"
+                                           Foreground="{StaticResource SuccessBrush}"
+                                           HorizontalAlignment="Right"/>
+                            </DockPanel>
+                        </StackPanel>
+
+                        <!-- DP section -->
+                        <StackPanel x:Name="PanelDP" Visibility="Collapsed">
+                            <Border Background="#FFF3C7" CornerRadius="6" Padding="10,8" Margin="0,0,0,12">
+                                <TextBlock x:Name="TxtMinDP" FontSize="12" TextWrapping="Wrap"
+                                           Foreground="#7F5700"/>
+                            </Border>
+                            <TextBlock Text="Nama Pelanggan" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TxtNamaPelanggan" Style="{StaticResource ModernTextBox}"
+                                     Height="38" Margin="0,0,0,10"/>
+                            <TextBlock Text="No. HP" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TxtNoHP" Style="{StaticResource ModernTextBox}"
+                                     Height="38" Margin="0,0,0,10"
+                                     PreviewTextInput="NumericOnly_PreviewTextInput"/>
+                            <TextBlock Text="Jumlah DP (Rp)" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TxtJumlahDP" Style="{StaticResource ModernTextBox}"
+                                     Height="38" Margin="0,0,0,8"
+                                     PreviewTextInput="Currency_PreviewTextInput"
+                                     TextChanged="TxtJumlahDP_TextChanged"/>
+                            <DockPanel>
+                                <TextBlock Text="Sisa:" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TxtSisaDP" DockPanel.Dock="Right"
+                                           FontWeight="Bold" FontSize="15"
+                                           Foreground="#E67E22"
+                                           HorizontalAlignment="Right"/>
+                            </DockPanel>
+                        </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- BAYAR button -->
+                <Button Grid.Row="2" Content="BAYAR 💰"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Height="52" FontSize="17" Margin="0,8,0,0"
+                        Click="BtnBayar_Click"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>
